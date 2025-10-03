@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+body {
+    /* Mengatur font default untuk seluruh halaman */
+    font-family: 'Inter', sans-serif;
+    
+    /* Mengatur gambar background */
+    /* GANTI 'my-background.jpg' dengan nama file gambar Anda! */
+    /* background-image: url('/public/images/my-background.jpg');  */
+    
+    /* Properti untuk memastikan gambar tampil dengan baik */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Membuat gambar tidak ikut scroll */
+
+    /* Warna cadangan jika gambar gagal dimuat */
+    background-color: #000000; 
+}
+
+/* Kelas untuk membuat lapisan overlay gelap di atas gambar */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Ubah angka terakhir (0.6) untuk mengatur kegelapan overlay. 
+       0.5 = 50% gelap, 0.7 = 70% gelap */
+    background-color: rgba(0, 0, 0, 0.6);
+    
+    /* z-index -1 menempatkan overlay di belakang konten tapi di atas background body */
+    z-index: -1; 
+}
+.bottom-light-effect {
+    position: fixed; /* Membuatnya tetap di bagian bawah viewport */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px; /* Tinggi efek cahaya */
+
+    /* Gradasi dari transparan ke warna gelap (merah tua/cokelat tua) */
+    background: linear-gradient(to top, rgba(246, 86, 74, 0.8) 0%, rgba(255, 65, 2, 0) 40%);
+
+    /* Pastikan efek ini berada di atas background gambar dan overlay, tapi di bawah konten utama */
+    z-index: 5; /* Anda mungkin perlu menyesuaikan ini */
+    pointer-events: none; /* Agar tidak menghalangi interaksi mouse dengan konten di bawahnya */
+}
